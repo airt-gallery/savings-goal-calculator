@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings Goal Calculator — AiRT Official</title>
+<style>
+  :root {
+    --bg: #f4f7f6;
+    --surface: #ffffff;
+    --surface-2: #edf3f1;
+    --ink: #132226;
+    --muted: #52676d;
+    --line: #d7e3e0;
+    --accent: #0f766e;
+    --accent-dark: #115e59;
+    --accent-soft: #ccfbf1;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --blue: #2563eb;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(19, 34, 38, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 14px 14px 36px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    white-space: nowrap;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .hero {
+    background: linear-gradient(150deg, #0f766e 0%, #134e4a 100%);
+    color: #ffffff;
+    border: none;
+  }
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hero-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.85;
+    font-weight: 700;
+  }
+  .hero-goal {
+    margin: 2px 0 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .demo-pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  .hero-date-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-date {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .hero-eta {
+    font-size: 0.86rem;
+    opacity: 0.92;
+    font-weight: 600;
+  }
+  .progress-wrap {
+    margin-top: 12px;
+  }
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    margin-bottom: 5px;
+    opacity: 0.95;
+    font-weight: 600;
+  }
+  .bar-track {
+    position: relative;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: #5eead4;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+    width: 0%;
+  }
+  .bar-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat {
+    background: rgba(255, 255, 255, 0.13);
+    border-radius: 10px;
+    padding: 8px;
+  }
+  .stat-k {
+    font-size: 0.68rem;
+    opacity: 0.85;
+    display: block;
+  }
+  .stat-v {
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-top: 2px;
+    display: block;
+  }
+  .section-title {
+    margin: 0 0 8px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .preset-btn {
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 9px 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+  .preset-btn span {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .preset-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+  .field {
+    margin-bottom: 12px;
+  }
+  .field:last-child {
+    margin-bottom: 0;
+  }
+  .field-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    gap: 8px;
+  }
+  label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .field-hint {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  input[type="text"],
+  input[type="number"] {
+    width: 100%;
+    padding: 10px 11px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: #ffffff;
+    outline: none;
+  }
+  input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+  }
+  .nudge {
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nudge:active {
+    transform: scale(0.97);
+  }
+  .seg-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 12px;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 6px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: #ffffff;
+    color: var(--accent-dark);
+    box-shadow: 0 1px 4px rgba(19, 34, 38, 0.1);
+  }
+  .boost-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--amber-soft);
+    color: #78350f;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .milestone-list {
+    display: grid;
+    gap: 8px;
+  }
+  .ms-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .ms-row.done {
+    background: var(--green-soft);
+    border-color: #86efac;
+  }
+  .ms-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .ms-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--accent);
+    color: var(--accent-dark);
+    font-size: 0.7rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .ms-row.done .ms-dot {
+    background: var(--green);
+    border-color: var(--green);
+    color: #ffffff;
+  }
+  .ms-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .ms-amt {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .ms-date {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--accent-dark);
+    text-align: right;
+  }
+  .ms-row.done .ms-date {
+    color: var(--green);
+  }
+  .log-btn {
+    width: 100%;
+    margin-top: 10px;
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .log-btn:active {
+    background: var(--accent-dark);
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .action-btn {
+    border: 1.5px solid var(--line);
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 11px;
+    padding: 10px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .action-btn.primary {
+    grid-column: 1 / -1;
+    background: var(--ink);
+    color: #ffffff;
+    border-color: var(--ink);
+  }
+  .action-btn.danger {
+    color: var(--danger);
+    border-color: #fecaca;
+    background: #fff5f5;
+  }
+  .action-btn.danger.confirm {
+    background: var(--danger);
+    color: #ffffff;
+    border-color: var(--danger);
+  }
+  .status-msg {
+    min-height: 20px;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    text-align: center;
+  }
+  footer {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 6px 8px 0;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v10"></path>
+          <path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"></path>
+        </svg>
+      </div>
+      <div>
+        <h1>Savings Goal Calculator</h1>
+        <p class="sub">Target date &amp; milestone tracker in A$</p>
+      </div>
+    </div>
+    <span class="badge">Offline · A$</span>
+  </header>
+
+  <section class="card hero" id="heroCard">
+    <div class="hero-top">
+      <div>
+        <div class="hero-label">Estimated Target Date</div>
+        <div class="hero-goal" id="heroGoalName">Family Beach Holiday</div>
+      </div>
+      <span class="demo-pill" id="demoPill">Made-up demo</span>
+    </div>
+    <div class="hero-date-row">
+      <div class="hero-date" id="heroDate">--</div>
+      <div class="hero-eta" id="heroEta">--</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span id="progressLabel">0% saved</span>
+        <span id="progressAmounts">A$0 of A$0</span>
+      </div>
+      <div class="bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="bar-fill" id="barFill"></div>
+      </div>
+      <div class="bar-ticks">
+        <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div class="stat">
+        <span class="stat-k">Still to save</span>
+        <span class="stat-v" id="statRemaining">A$0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-k">Weekly pace</span>
+        <span class="stat-v" id="statWeekly">A$0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-k">Deposits left</span>
+        <span class="stat-v" id="statDeposits">0</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="presetCard">
+    <h2 class="section-title">
+      <span>Quick Goal Presets</span>
+      <span style="font-size:0.7rem;font-weight:600;text-transform:none;">Made-up demo figures</span>
+    </h2>
+    <div class="presets" id="presetBtns">
+      <button type="button" class="preset-btn active" data-preset="holiday">Holiday<span>A$3,600 goal</span></button>
+      <button type="button" class="preset-btn" data-preset="laptop">Laptop<span>A$1,800 goal</span></button>
+      <button type="button" class="preset-btn" data-preset="home">Home Project<span>A$6,500 goal</span></button>
+    </div>
+  </section>
+
+  <section class="card" id="goalCard">
+    <h2 class="section-title">Your Goal &amp; Regular Deposit</h2>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="goalName">Goal name</label>
+        <span class="field-hint">Plain text, saved on device</span>
+      </div>
+      <input type="text" id="goalName" maxlength="50" placeholder="e.g. Family Beach Holiday">
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="targetPrice">Target price (A$)</label>
+        <span class="field-hint">Total amount needed</span>
+      </div>
+      <div class="input-row">
+        <button type="button" class="nudge" data-nudge="target" data-step="-250">-$250</button>
+        <input type="number" id="targetPrice" min="0" max="10000000" step="10" inputmode="decimal">
+        <button type="button" class="nudge" data-nudge="target" data-step="250">+$250</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="savedSoFar">Already saved (A$)</label>
+        <span class="field-hint">Starting balance</span>
+      </div>
+      <div class="input-row">
+        <button type="button" class="nudge" data-nudge="saved" data-step="-100">-$100</button>
+        <input type="number" id="savedSoFar" min="0" max="10000000" step="10" inputmode="decimal">
+        <button type="button" class="nudge" data-nudge="saved" data-step="100">+$100</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label>Deposit frequency</label>
+        <span class="field-hint">How often you put money aside</span>
+      </div>
+      <div class="seg-group" id="freqBtns">
+        <button type="button" class="seg-btn" data-freq="week">Weekly</button>
+        <button type="button" class="seg-btn active" data-freq="fortnight">Fortnightly</button>
+        <button type="button" class="seg-btn" data-freq="month">Monthly</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="depositAmt">Regular deposit (A$)</label>
+        <span class="field-hint" id="freqLabel">Per fortnight</span>
+      </div>
+      <div class="input-row">
+        <button type="button" class="nudge" data-nudge="deposit" data-step="-25">-$25</button>
+        <input type="number" id="depositAmt" min="0" max="1000000" step="5" inputmode="decimal">
+        <button type="button" class="nudge" data-nudge="deposit" data-step="25">+$25</button>
+      </div>
+    </div>
+
+    <div class="boost-box" id="boostBox">
+      Adding A$25 more per deposit could bring your target date closer.
+    </div>
+  </section>
+
+  <section class="card" id="milestoneCard">
+    <h2 class="section-title">
+      <span>Milestone Timeline</span>
+      <span style="font-size:0.7rem;font-weight:600;text-transform:none;">Simple deposit maths (no interest)</span>
+    </h2>
+    <div class="milestone-list" id="milestoneList"></div>
+    <button type="button" class="log-btn" id="logDepositBtn">+ Log 1 deposit</button>
+  </section>
+
+  <section class="card" id="actionsCard">
+    <div class="actions">
+      <button type="button" class="action-btn primary" id="copyBtn">Copy plan summary</button>
+      <button type="button" class="action-btn" id="demoBtn">Load demo</button>
+      <button type="button" class="action-btn danger" id="resetBtn">Reset to zero</button>
+    </div>
+    <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    Saved on your device only. General guide only — not financial advice. Simple deposit timing only (does not assume bank interest or fees).
+  </footer>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  var STORAGE_KEY = "airt_savings_goal_calc_v1";
+  var PRESETS = {
+    holiday: {
+      name: "Family Beach Holiday",
+      target: 3600,
+      saved: 600,
+      deposit: 150,
+      freq: "fortnight",
+      preset: "holiday"
+    },
+    laptop: {
+      name: "New Study Laptop",
+      target: 1800,
+      saved: 350,
+      deposit: 75,
+      freq: "week",
+      preset: "laptop"
+    },
+    home: {
+      name: "Backyard Deck Refresh",
+      target: 6500,
+      saved: 1300,
+      deposit: 400,
+      freq: "month",
+      preset: "home"
+    }
+  };
+
+  var state = clonePreset("holiday");
+  var resetArmed = false;
+  var resetTimer = null;
+
+  var els = {
+    heroGoalName: document.getElementById("heroGoalName"),
+    demoPill: document.getElementById("demoPill"),
+    heroDate: document.getElementById("heroDate"),
+    heroEta: document.getElementById("heroEta"),
+    progressLabel: document.getElementById("progressLabel"),
+    progressAmounts: document.getElementById("progressAmounts"),
+    progressBar: document.getElementById("progressBar"),
+    barFill: document.getElementById("barFill"),
+    statRemaining: document.getElementById("statRemaining"),
+    statWeekly: document.getElementById("statWeekly"),
+    statDeposits: document.getElementById("statDeposits"),
+    presetBtns: document.getElementById("presetBtns"),
+    goalName: document.getElementById("goalName"),
+    targetPrice: document.getElementById("targetPrice"),
+    savedSoFar: document.getElementById("savedSoFar"),
+    freqBtns: document.getElementById("freqBtns"),
+    freqLabel: document.getElementById("freqLabel"),
+    depositAmt: document.getElementById("depositAmt"),
+    boostBox: document.getElementById("boostBox"),
+    milestoneList: document.getElementById("milestoneList"),
+    logDepositBtn: document.getElementById("logDepositBtn"),
+    copyBtn: document.getElementById("copyBtn"),
+    demoBtn: document.getElementById("demoBtn"),
+    resetBtn: document.getElementById("resetBtn"),
+    statusMsg: document.getElementById("statusMsg")
+  };
+
+  function clonePreset(key) {
+    var p = PRESETS[key] || PRESETS.holiday;
+    return {
+      name: p.name,
+      target: p.target,
+      saved: p.saved,
+      deposit: p.deposit,
+      freq: p.freq,
+      preset: p.preset
+    };
+  }
+
+  function cleanNum(val) {
+    var n = parseFloat(val);
+    if (!isFinite(n) || n < 0) return 0;
+    return Math.round(n * 100) / 100;
+  }
+
+  function fmtAud(n) {
+    var rounded = Math.round(n);
+    return "A$" + rounded.toLocaleString("en-AU");
+  }
+
+  function addPeriods(baseDate, count, freq) {
+    var d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+    if (count <= 0) return d;
+    if (freq === "week") {
+      d.setDate(d.getDate() + count * 7);
+    } else if (freq === "fortnight") {
+      d.setDate(d.getDate() + count * 14);
+    } else {
+      d.setMonth(d.getMonth() + count);
+    }
+    return d;
+  }
+
+  function fmtDate(d) {
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  function periodUnit(freq, count) {
+    var singular = freq === "week" ? "week" : (freq === "fortnight" ? "fortnight" : "month");
+    return count === 1 ? singular : singular + "s";
+  }
+
+  function weeklyEquivalent(deposit, freq) {
+    if (freq === "week") return deposit;
+    if (freq === "fortnight") return deposit / 2;
+    return (deposit * 12) / 52;
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        state = {
+          name: typeof parsed.name === "string" ? parsed.name.slice(0, 50) : "Savings Goal",
+          target: cleanNum(parsed.target),
+          saved: cleanNum(parsed.saved),
+          deposit: cleanNum(parsed.deposit),
+          freq: (parsed.freq === "week" || parsed.freq === "fortnight" || parsed.freq === "month") ? parsed.freq : "fortnight",
+          preset: typeof parsed.preset === "string" ? parsed.preset : ""
+        };
+      }
+    } catch (e) {}
+  }
+
+  function setStatus(msg) {
+    els.statusMsg.textContent = msg;
+  }
+
+  function clearResetArm() {
+    resetArmed = false;
+    els.resetBtn.classList.remove("confirm");
+    els.resetBtn.textContent = "Reset to zero";
+    if (resetTimer) {
+      clearTimeout(resetTimer);
+      resetTimer = null;
+    }
+  }
+
+  function syncInputs() {
+    els.goalName.value = state.name;
+    els.targetPrice.value = state.target;
+    els.savedSoFar.value = state.saved;
+    els.depositAmt.value = state.deposit;
+
+    var pBtns = els.presetBtns.querySelectorAll("button[data-preset]");
+    for (var i = 0; i < pBtns.length; i++) {
+      pBtns[i].classList.toggle("active", pBtns[i].getAttribute("data-preset") === state.preset);
+    }
+
+    var fBtns = els.freqBtns.querySelectorAll("button[data-freq]");
+    for (var j = 0; j < fBtns.length; j++) {
+      fBtns[j].classList.toggle("active", fBtns[j].getAttribute("data-freq") === state.freq);
+    }
+
+    els.freqLabel.textContent = state.freq === "week" ? "Per week" : (state.freq === "fortnight" ? "Per fortnight" : "Per month");
+  }
+
+  function render() {
+    var now = new Date();
+    var goalTitle = (state.name || "").trim() || "My Savings Goal";
+    els.heroGoalName.textContent = goalTitle;
+    els.demoPill.textContent = state.preset ? "Made-up demo" : "Custom goal";
+
+    var target = cleanNum(state.target);
+    var saved = cleanNum(state.saved);
+    var deposit = cleanNum(state.deposit);
+    var remaining = Math.max(0, target - saved);
+    var pct = target > 0 ? Math.min(100, (saved / target) * 100) : 0;
+    var pctRounded = Math.round(pct);
+
+    els.progressLabel.textContent = pctRounded + "% saved";
+    els.progressAmounts.textContent = fmtAud(saved) + " of " + fmtAud(target);
+    els.progressBar.setAttribute("aria-valuenow", String(pctRounded));
+    els.barFill.style.width = pct.toFixed(1) + "%";
+
+    els.statRemaining.textContent = fmtAud(remaining);
+    els.statWeekly.textContent = fmtAud(weeklyEquivalent(deposit, state.freq)) + "/wk";
+
+    var depositsLeft = 0;
+    if (target <= 0) {
+      els.heroDate.textContent = "Set a target";
+      els.heroEta.textContent = "Enter target price below";
+      els.statDeposits.textContent = "0";
+    } else if (remaining <= 0) {
+      els.heroDate.textContent = "Goal reached!";
+      els.heroEta.textContent = "100% funded";
+      els.statDeposits.textContent = "0";
+    } else if (deposit <= 0) {
+      els.heroDate.textContent = "Add a deposit";
+      els.heroEta.textContent = "Enter a regular deposit";
+      els.statDeposits.textContent = "--";
+    } else {
+      depositsLeft = Math.ceil(remaining / deposit);
+      var targetDate = addPeriods(now, depositsLeft, state.freq);
+      els.heroDate.textContent = fmtDate(targetDate);
+      var totalWeeks = state.freq === "week" ? depositsLeft : (state.freq === "fortnight" ? depositsLeft * 2 : Math.round(depositsLeft * 4.33));
+      els.heroEta.textContent = depositsLeft + " " + periodUnit(state.freq, depositsLeft) + " (~" + totalWeeks + " wks)";
+      els.statDeposits.textContent = String(depositsLeft);
+    }
+
+    // Boost tip
+    if (remaining > 0 && deposit > 0) {
+      var boostAmt = 25;
+      var boostedPeriods = Math.ceil(remaining / (deposit + boostAmt));
+      var savedPeriods = depositsLeft - boostedPeriods;
+      if (savedPeriods > 0) {
+        var fasterDate = addPeriods(now, boostedPeriods, state.freq);
+        els.boostBox.textContent = "Quick boost: adding A$" + boostAmt + " per " + state.freq + " cuts " + savedPeriods + " " + periodUnit(state.freq, savedPeriods) + " — finishing around " + fmtDate(fasterDate) + ".";
+      } else {
+        els.boostBox.textContent = "You're already close — even a small extra deposit keeps you ahead of schedule.";
+      }
+    } else if (target > 0 && remaining <= 0) {
+      els.boostBox.textContent = "Goal reached! Pick a new target or preset to start your next savings goal.";
+    } else {
+      els.boostBox.textContent = "Enter a target price and regular deposit to see your estimated target date.";
+    }
+
+    // Log deposit button label
+    els.logDepositBtn.textContent = deposit > 0 ? ("+ Log 1 deposit (" + fmtAud(deposit) + ")") : "+ Log 1 deposit";
+
+    // Milestones (safe DOM creation, no innerHTML)
+    while (els.milestoneList.firstChild) {
+      els.milestoneList.removeChild(els.milestoneList.firstChild);
+    }
+    var marks = [25, 50, 75, 100];
+    for (var m = 0; m < marks.length; m++) {
+      var p = marks[m];
+      var mTarget = (target * p) / 100;
+      var isDone = target > 0 && saved >= mTarget;
+
+      var row = document.createElement("div");
+      row.className = "ms-row" + (isDone ? " done" : "");
+
+      var left = document.createElement("div");
+      left.className = "ms-left";
+
+      var dot = document.createElement("div");
+      dot.className = "ms-dot";
+      dot.textContent = isDone ? "✓" : (p + "%");
+
+      var info = document.createElement("div");
+      var titleEl = document.createElement("div");
+      titleEl.className = "ms-title";
+      titleEl.textContent = p === 100 ? "Goal complete (100%)" : (p + "% milestone");
+
+      var amtEl = document.createElement("div");
+      amtEl.className = "ms-amt";
+      amtEl.textContent = fmtAud(mTarget);
+
+      info.appendChild(titleEl);
+      info.appendChild(amtEl);
+      left.appendChild(dot);
+      left.appendChild(info);
+
+      var dateEl = document.createElement("div");
+      dateEl.className = "ms-date";
+      if (target <= 0) {
+        dateEl.textContent = "--";
+      } else if (isDone) {
+        dateEl.textContent = "Reached";
+      } else if (deposit <= 0) {
+        dateEl.textContent = "Add deposit";
+      } else {
+        var needed = mTarget - saved;
+        var steps = Math.ceil(needed / deposit);
+        dateEl.textContent = fmtDate(addPeriods(now, steps, state.freq));
+      }
+
+      row.appendChild(left);
+      row.appendChild(dateEl);
+      els.milestoneList.appendChild(row);
+    }
+  }
+
+  function applyPreset(key) {
+    state = clonePreset(key);
+    clearResetArm();
+    syncInputs();
+    render();
+    saveState();
+    setStatus("Loaded " + state.name + " preset (made-up demo figures).");
+  }
+
+  function buildSummaryText() {
+    var now = new Date();
+    var goalTitle = (state.name || "").trim() || "My Savings Goal";
+    var remaining = Math.max(0, state.target - state.saved);
+    var pct = state.target > 0 ? Math.min(100, Math.round((state.saved / state.target) * 100)) : 0;
+    var etaLine = "Set a target and deposit to calculate target date.";
+    if (state.target > 0 && remaining <= 0) {
+      etaLine = "Target date: Goal reached!";
+    } else if (state.target > 0 && state.deposit > 0) {
+      var steps = Math.ceil(remaining / state.deposit);
+      etaLine = "Estimated target date: " + fmtDate(addPeriods(now, steps, state.freq)) + " (" + steps + " " + periodUnit(state.freq, steps) + ")";
+    }
+    return [
+      "Savings Goal Plan — " + goalTitle,
+      "Target: " + fmtAud(state.target) + " | Saved: " + fmtAud(state.saved) + " (" + pct + "%)",
+      "Still to save: " + fmtAud(remaining),
+      "Regular deposit: " + fmtAud(state.deposit) + " per " + state.freq + " (" + fmtAud(weeklyEquivalent(state.deposit, state.freq)) + "/wk)",
+      etaLine,
+      "Note: Saved on your device only. General guide only — not financial advice."
+    ].join("\n");
+  }
+
+  // Event listeners
+  els.presetBtns.addEventListener("click", function(e) {
+    var btn = e.target.closest("button[data-preset]");
+    if (!btn) return;
+    applyPreset(btn.getAttribute("data-preset"));
+  });
+
+  els.freqBtns.addEventListener("click", function(e) {
+    var btn = e.target.closest("button[data-freq]");
+    if (!btn) return;
+    state.freq = btn.getAttribute("data-freq");
+    state.preset = "";
+    clearResetArm();
+    syncInputs();
+    render();
+    saveState();
+  });
+
+  els.goalCard.addEventListener("click", function(e) {
+    var btn = e.target.closest("button[data-nudge]");
+    if (!btn) return;
+    var field = btn.getAttribute("data-nudge");
+    var step = parseFloat(btn.getAttribute("data-step")) || 0;
+    state[field] = Math.max(0, cleanNum(state[field] + step));
+    state.preset = "";
+    clearResetArm();
+    syncInputs();
+    render();
+    saveState();
+  });
+
+  els.goalName.addEventListener("input", function() {
+    state.name = els.goalName.value.slice(0, 50);
+    state.preset = "";
+    render();
+    saveState();
+  });
+
+  els.targetPrice.addEventListener("input", function() {
+    state.target = cleanNum(els.targetPrice.value);
+    state.preset = "";
+    render();
+    saveState();
+  });
+
+  els.savedSoFar.addEventListener("input", function() {
+    state.saved = cleanNum(els.savedSoFar.value);
+    state.preset = "";
+    render();
+    saveState();
+  });
+
+  els.depositAmt.addEventListener("input", function() {
+    state.deposit = cleanNum(els.depositAmt.value);
+    state.preset = "";
+    render();
+    saveState();
+  });
+
+  els.logDepositBtn.addEventListener("click", function() {
+    if (state.deposit <= 0) {
+      setStatus("Enter a regular deposit amount first.");
+      return;
+    }
+    state.saved = cleanNum(state.saved + state.deposit);
+    state.preset = "";
+    clearResetArm();
+    syncInputs();
+    render();
+    saveState();
+    setStatus("Logged " + fmtAud(state.deposit) + " — saved balance is now " + fmtAud(state.saved) + ".");
+  });
+
+  els.copyBtn.addEventListener("click", function() {
+    var txt = buildSummaryText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() {
+        setStatus("Plan summary copied as plain text.");
+      }, function() {
+        setStatus("Plan summary ready to copy.");
+      });
+    } else {
+      setStatus("Plan summary ready.");
+    }
+  });
+
+  els.demoBtn.addEventListener("click", function() {
+    applyPreset("holiday");
+  });
+
+  els.resetBtn.addEventListener("click", function() {
+    if (!resetArmed) {
+      resetArmed = true;
+      els.resetBtn.classList.add("confirm");
+      els.resetBtn.textContent = "Tap again to reset";
+      setStatus("Tap Reset again within 5 seconds to clear all numbers.");
+      resetTimer = setTimeout(clearResetArm, 5000);
+      return;
+    }
+    clearResetArm();
+    state = { name: "", target: 0, saved: 0, deposit: 0, freq: "fortnight", preset: "" };
+    syncInputs();
+    render();
+    saveState();
+    setStatus("Cleared to zero.");
+  });
+
+  // Expose helper for testing & demo
+  window.SavingsGoalCalc = {
+    loadDemo: function() { applyPreset("holiday"); },
+    applyPreset: applyPreset,
+    getState: function() { return Object.assign({}, state); }
+  };
+
+  loadState();
+  syncInputs();
+  render();
+})();
+</script>
+</body>
+</html>
