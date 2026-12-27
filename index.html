@@ -999,3 +999,50 @@
   });
 
   els.copyBtn.addEventListener("click", function() {
+    var txt = buildSummaryText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() {
+        setStatus("Plan summary copied as plain text.");
+      }, function() {
+        setStatus("Plan summary ready to copy.");
+      });
+    } else {
+      setStatus("Plan summary ready.");
+    }
+  });
+
+  els.demoBtn.addEventListener("click", function() {
+    applyPreset("holiday");
+  });
+
+  els.resetBtn.addEventListener("click", function() {
+    if (!resetArmed) {
+      resetArmed = true;
+      els.resetBtn.classList.add("confirm");
+      els.resetBtn.textContent = "Tap again to reset";
+      setStatus("Tap Reset again within 5 seconds to clear all numbers.");
+      resetTimer = setTimeout(clearResetArm, 5000);
+      return;
+    }
+    clearResetArm();
+    state = { name: "", target: 0, saved: 0, deposit: 0, freq: "fortnight", preset: "" };
+    syncInputs();
+    render();
+    saveState();
+    setStatus("Cleared to zero.");
+  });
+
+  // Expose helper for testing & demo
+  window.SavingsGoalCalc = {
+    loadDemo: function() { applyPreset("holiday"); },
+    applyPreset: applyPreset,
+    getState: function() { return Object.assign({}, state); }
+  };
+
+  loadState();
+  syncInputs();
+  render();
+})();
+</script>
+</body>
+</html>
